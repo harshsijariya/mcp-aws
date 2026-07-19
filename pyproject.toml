@@ -1,0 +1,22 @@
+[project]
+name = "monitoring-mcp-server"
+version = "0.2.0"
+description = "Read-only MCP server for EC2, EKS, RDS, ElastiCache Redis, and CloudWatch monitoring."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.6.0",
+    "boto3>=1.34.0",
+    "pydantic>=2.0.0",
+    "loguru>=0.7.0",
+]
+
+[project.scripts]
+monitoring-mcp-server = "monitoring_mcp_server.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["monitoring_mcp_server"]
